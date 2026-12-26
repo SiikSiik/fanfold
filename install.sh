@@ -91,8 +91,14 @@ echo "설치했어요: $APP"
 $LSREG -f "$APP"
 if [[ -n $NEWHELPER ]]; then
   tccutil reset Accessibility local.dockfolderhover >/dev/null 2>&1 || true   # 옛 도우미의 권한이 남아 있으면 스위치를 켜도 듣지 않는다
-  echo "마우스를 올려 펼치려면 시스템 설정 > 개인정보 보호 및 보안 > 손쉬운 사용에서 'Fanfold 도우미'를 켜 주세요."
+  open -g "$APP/$IN"; sleep 2                                              # 도우미가 켜져야 목록에 나타난다
+  open "x-apple.systempreferences:com.apple.preference.security?Privacy_Accessibility"
+  echo
+  echo "마우스를 올려 펼치려면 권한이 필요해요."
+  echo "방금 열린 '손쉬운 사용' 화면에서 'Fanfold 도우미'를 켜 주세요. 나중에 켜도 돼요."
+  if [[ -t 0 ]]; then read -r "?켰거나 건너뛰려면 엔터를 누르세요. " || true; fi
+else
+  open -g "$APP/$IN"
 fi
-open -g "$APP/$IN"
 FOLDERS=(); for A in "$DEST"/*.app(N); do [[ $(idof "$A") != local.dockfolder.* ]] || FOLDERS+=("$A"); done
-(( $#FOLDERS )) || open "$APP"                                             # 처음이면 첫 폴더 이름을 묻는다
+if (( ! $#FOLDERS )); then echo "첫 폴더의 이름을 적어 주세요."; open "$APP"; fi
