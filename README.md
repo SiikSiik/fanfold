@@ -1,6 +1,6 @@
 # Fanfold
 
-**맥 독에서 앱을 폴더로 묶어 촥 펼쳐 보세요.**
+**독에서 앱을 폴더로 묶어 관리하세요**
 *App folders for the macOS Dock that fan out on hover. (Korean UI)*
 
 ![펼쳐진 Fanfold 폴더](docs/screenshot.png)
@@ -59,6 +59,6 @@
 - 폴더를 만들거나 지우고 이름이나 앱 순서를 바꾸면 독이 잠깐 새로 켜져요.
 - 독을 바꾸기 직전의 목록은 `~/Library/Application Support/DockFolder/dock-backup.plist`에 남아요.
 
-## 아이콘
+## 라이선스
 
-버튼 아이콘은 [Remix Icon](https://remixicon.com)이에요. [라이선스](icons/LICENSE-RemixIcon.txt)
+코드는 [MIT](LICENSE)예요. 버튼 아이콘은 [Remix Icon](https://remixicon.com)이고 [별도 라이선스](icons/LICENSE-RemixIcon.txt)를 따라요.
